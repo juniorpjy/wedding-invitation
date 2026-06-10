@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>대연 & 윤지 모바일 청첩장</title>
+  <meta name="description" content="대연과 윤지의 결혼식에 초대합니다." />
+  <meta property="og:title" content="대연 & 윤지 결혼합니다" />
+  <meta property="og:description" content="2026년 10월 24일 토요일 오후 1시" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=84" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23fbf8f2'/%3E%3Cpath d='M32 48S14 38 14 25c0-7 5-11 10.5-11 3.2 0 6 1.6 7.5 4.1C33.5 15.6 36.3 14 39.5 14 45 14 50 18 50 25c0 13-18 23-18 23Z' fill='%23a05f59'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --paper: #fbf8f2;
+      --paper-soft: #f2ece3;
+      --ink: #2d2925;
+      --body: #635b53;
+      --muted: #9a9086;
+      --line: #e4d9cc;
+      --fire: #a05f59;
+      --care: #6f8581;
+      --white: #fffefb;
+      --shadow: 0 16px 44px rgba(48, 39, 30, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper-soft);
+      font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+      letter-spacing: 0;
+    }
+
+    button, input, textarea { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    .page {
+      width: min(100%, 430px);
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--paper);
+      overflow: hidden;
+      box-shadow: 0 0 0 1px rgba(45, 41, 37, 0.04);
+    }
+
+    .hero-image {
+      width: 100%;
+      height: min(132vw, 568px);
+      max-height: 568px;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.02), rgba(0, 0, 0, 0.18)),
+        url("https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1100&q=84") center/cover;
+    }
+
+    .hero-card {
+      width: calc(100% - 28px);
+      margin: -1px auto 0;
+      padding: 28px 18px 30px;
+      background: var(--paper);
+      text-align: center;
+    }
+
+    .names-row {
+      display: grid;
+      grid-template-columns: 1fr 42px 1fr;
+      align-items: center;
+      gap: 8px;
+      min-height: 88px;
+    }
+
+    .person-name {
+      font-family: "Gowun Batang", "Noto Serif KR", serif;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .date-mark {
+      display: grid;
+      grid-template-rows: 1fr auto 1fr;
+      align-items: center;
+      height: 88px;
+      color: var(--ink);
+      font-family: "Gowun Batang", "Noto Serif KR", serif;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .date-mark::before,
+    .date-mark::after {
+      content: "";
+      display: block;
+      width: 1px;
+      height: 28px;
+      margin: 0 auto;
+      background: var(--line);
+    }
+
+    .hero-meta {
+      margin: 18px 0 0;
+      color: var(--body);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .profession-note {
+      display: inline-grid;
+      grid-template-columns: auto auto auto;
+      gap: 8px;
+      align-items: center;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .profession-note::before,
+    .profession-note::after {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .promise-strip {
+      padding: 34px 28px 38px;
+      border-block: 1px solid var(--line);
+      background: #f6f0e8;
+      text-align: center;
+    }
+
+    .promise-strip span {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+    }
+
+    .promise-strip p {
+      margin: 0;
+      color: var(--body);
+      font-family: "Gowun Batang", "Noto Serif KR", serif;
+      font-size: 16px;
+      line-height: 1.95;
+      word-break: keep-all;
+    }
+
+    section {
+      padding: 70px 28px;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-title {
+      margin: 0 0 34px;
+      color: var(--ink);
+      font-family: "Gowun Batang", "Noto Serif KR", serif;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .quote {
+      padding: 78px 30px;
+      color: var(--body);
+      font-family: "Gowun Batang", "Noto Serif KR", serif;
+      font-size: 17px;
+      line-height: 2.15;
+      background: #f7f1e8;
+      word-break: keep-all;
+    }
+
+    .quote p { margin: 0; }
+
+    .invitation-text {
+      margin: 0 auto;
+      max-width: 286px;
+      color: var(--body);
+      font-family: "Gowun Batang", "Noto Serif KR", serif;
+      font-size: 16px;
+      line-height: 2.1;
+      word-break: keep-all;
+    }
+
+    .keyword {
+      color: var(--fire);
+      font-weight: 700;
+    }
+
+    .parents {
+      display: grid;
+      gap: 10px;
+      margin-top: 42px;
+      color: var(--body);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .parents strong {
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .contact-link {
+      display: inline-grid;
+      place-items: center;
+      min-width: 124px;
+      min-height: 38px;
+      margin-top: 28px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--body);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .date-display {
+      margin-bottom: 0;
+      color: var(--ink);
+      font-family: "Gowun Batang", "Noto Serif KR", serif;
+      font-size: 27px;
+      line-height: 1.7;
+    }
+
+    .calendar {
+      width: 100%;
+      max-width: 290px;
+      margin: 46px auto 0;
+      border-collapse: collapse;
+      color: var(--body);
+      font-size: 13px;
+      table-layout: fixed;
+    }
+
+    .calendar th,
+    .calendar td {
+      height: 36px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .calendar th:first-child,
+    .calendar td:first-child { color: var(--fire); }
+
+    .calendar .target {
+      color: var(--white);
+      font-weight: 700;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--fire), var(--care));
+    }
+
+    .count-note {
+      margin: 24px 0 0;
+      color: var(--body);
+      font-family: "Gowun Batang", "Noto Serif KR", serif;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .count-note strong {
+      color: var(--fire);
+      font-weight: 700;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      max-width: 302px;
+      margin: 30px auto 0;
+    }
+
+    .time-box {
+      min-width: 0;
+      padding: 14px 4px 12px;
+      border-radius: 10px;
+      background: #f2ece8;
+      color: #81716b;
+      box-shadow: 0 10px 28px rgba(74, 58, 48, 0.06);
+    }
+
+    .time-box strong {
+      display: block;
+      color: #8b7772;
+      font-family: "Gowun Batang", "Noto Serif KR", serif;
+      font-size: 24px;
+      line-height: 1.1;
+      font-weight: 700;
+    }
+
+    .time-box span {
+      display: block;
+      margin-top: 8px;
+      color: #a0928c;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .time-separator {
+      color: #998985;
+      font-family: "Gowun Batang", "Noto Serif KR", serif;
+      font-size: 20px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      display: block;
+      object-fit: cover;
+    }
+
+    .more-photo {
+      display: inline-grid;
+      place-items: center;
+      min-width: 126px;
+      min-height: 36px;
+      margin-top: 22px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--body);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .info-block {
+      display: grid;
+      gap: 22px;
+      text-align: left;
+    }
+
+    .venue-title {
+      margin: 0;
+      text-align: center;
+      font-family: "Gowun Batang", "Noto Serif KR", serif;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .venue-address {
+      margin: 4px 0 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .map-placeholder {
+      display: grid;
+      place-items: center;
+      height: 210px;
+      margin: 28px 0 10px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(90deg, rgba(160, 95, 89, 0.08) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(111, 133, 129, 0.10) 1px, transparent 1px),
+        #f5efe6;
+      background-size: 34px 34px;
+      color: var(--body);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .button-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      min-height: 44px;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--body);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .guide-list {
+      display: grid;
+      gap: 20px;
+      margin-top: 34px;
+      color: var(--body);
+      font-size: 14px;
+      line-height: 1.75;
+      text-align: left;
+    }
+
+    .guide-list strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .account-list,
+    .contact-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .list-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      min-height: 58px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--white);
+      text-align: left;
+    }
+
+    .list-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .list-item strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .copy-btn {
+      min-width: 58px;
+      height: 32px;
+      border: 0;
+      border-radius: 999px;
+      background: #eee5da;
+      color: var(--body);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .rsvp-panel {
+      padding: 26px 16px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .rsvp-panel p {
+      margin: 0 0 22px;
+      color: var(--body);
+      font-family: "Gowun Batang", "Noto Serif KR", serif;
+      font-size: 15px;
+      line-height: 2;
+      word-break: keep-all;
+    }
+
+    .rsvp-form {
+      display: grid;
+      gap: 10px;
+    }
+
+    .field {
+      width: 100%;
+      min-height: 44px;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    textarea.field {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .radio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .radio-grid label {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px;
+      align-items: center;
+      min-height: 42px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--body);
+      font-size: 13px;
+      text-align: left;
+    }
+
+    .submit-btn {
+      min-height: 46px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--fire), var(--care));
+      color: var(--white);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .notice {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .footer {
+      padding: 52px 28px 62px;
+      background: #292522;
+      color: rgba(255, 254, 251, 0.82);
+      text-align: center;
+    }
+
+    .footer strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--white);
+      font-family: "Gowun Batang", "Noto Serif KR", serif;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      z-index: 20;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      min-width: 210px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: rgba(45, 41, 37, 0.94);
+      color: var(--white);
+      font-size: 14px;
+      text-align: center;
+      transition: 180ms ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    @media (min-width: 640px) {
+      .page { margin: 22px auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="hero-image" aria-label="대연과 윤지 대표 사진"></div>
+      <div class="hero-card">
+        <div class="names-row">
+          <div class="person-name">대연</div>
+          <div class="date-mark">
+            <span>10<br />24</span>
+          </div>
+          <div class="person-name">윤지</div>
+        </div>
+        <p class="hero-meta">2026.10.24 SAT. 1:00 PM<br />라움웨딩홀 3층 그랜드홀</p>
+        <div class="profession-note">
+          <span>소방관과 간호사의 따뜻한 약속</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="promise-strip">
+      <span>WITH A STEADY HEART</span>
+      <p>
+        사람을 지켜온 마음과<br />
+        사람을 돌봐온 마음이 만나<br />
+        가장 따뜻한 약속이 됩니다.
+      </p>
+    </div>
+
+    <div class="quote">
+      <p>
+        누군가의 하루를 지켜온 두 사람이<br />
+        이제 서로의 평온한 집이 되려 합니다.<br />
+        그 시작에 함께해 주세요.
+      </p>
+    </div>
+
+    <section id="intro">
+      <h2 class="section-title">소중한 분들을 초대합니다</h2>
+      <p class="invitation-text">
+        대연과 윤지가<br />
+        서로를 아끼고 돌보는 마음으로<br />
+        부부의 인연을 맺으려 합니다.<br />
+        바쁘신 중에도 귀한 걸음 하시어<br />
+        두 사람의 시작을 <span class="keyword">따뜻하게</span><br />
+        축복해 주시면 감사하겠습니다.
+      </p>
+      <div class="parents">
+        <div>김영호 · 박미정의 아들 <strong>대연</strong></div>
+        <div>이상훈 · 최은주의 딸 <strong>윤지</strong></div>
+      </div>
+      <a class="contact-link" href="#contact">연락하기</a>
+    </section>
+
+    <section id="date">
+      <h2 class="section-title">Wedding Day</h2>
+      <div class="date-display">
+        2026.10.24<br />
+        토요일 오후 1시
+      </div>
+      <div class="countdown" aria-label="결혼식까지 남은 시간">
+        <div class="time-box">
+          <strong id="daysLeft">--</strong>
+          <span>DAYS</span>
+        </div>
+        <div class="time-separator">:</div>
+        <div class="time-box">
+          <strong id="hoursLeft">--</strong>
+          <span>HOUR</span>
+        </div>
+        <div class="time-separator">:</div>
+        <div class="time-box">
+          <strong id="minutesLeft">--</strong>
+          <span>MIN</span>
+        </div>
+        <div class="time-separator">:</div>
+        <div class="time-box">
+          <strong id="secondsLeft">--</strong>
+          <span>SEC</span>
+        </div>
+      </div>
+      <p class="count-note">대연 <strong>♥</strong> 윤지의 결혼식이 <strong id="daysSentence">--일</strong> 남았습니다.</p>
+      <table class="calendar" aria-label="2026년 10월 달력">
+        <thead>
+          <tr>
+            <th>일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td></td><td></td><td></td><td></td><td>1</td><td>2</td><td>3</td></tr>
+          <tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+          <tr><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td></tr>
+          <tr><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td class="target">24</td></tr>
+          <tr><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="gallery">
+      <h2 class="section-title">Gallery</h2>
+      <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=700&q=82" alt="웨딩 사진 1" />
+        <img src="https://images.unsplash.com/photo-1509610973147-232dfea52a97?auto=format&fit=crop&w=700&q=82" alt="웨딩 사진 2" />
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=82" alt="웨딩 사진 3" />
+        <img src="https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=700&q=82" alt="웨딩 사진 4" />
+        <img src="https://images.unsplash.com/photo-1513278974582-3e1b4a4fa21e?auto=format&fit=crop&w=700&q=82" alt="웨딩 사진 5" />
+        <img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=700&q=82" alt="웨딩 사진 6" />
+        <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=82" alt="웨딩 사진 7" />
+        <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=82" alt="웨딩 사진 8" />
+        <img src="https://images.unsplash.com/photo-1525258946800-98cfd641d0de?auto=format&fit=crop&w=700&q=82" alt="웨딩 사진 9" />
+      </div>
+      <button class="more-photo" type="button">사진 더 보기</button>
+    </section>
+
+    <section id="map">
+      <h2 class="section-title">오시는 길</h2>
+      <p class="venue-title">라움웨딩홀 3층 그랜드홀</p>
+      <p class="venue-address">서울특별시 강남구 언주로 000</p>
+      <div class="map-placeholder">지도 영역</div>
+      <div class="button-row">
+        <a class="btn" href="https://map.naver.com/" target="_blank" rel="noreferrer">네이버지도</a>
+        <a class="btn" href="https://map.kakao.com/" target="_blank" rel="noreferrer">카카오맵</a>
+      </div>
+      <div class="guide-list">
+        <div>
+          <strong>지하철</strong>
+          지하철 2호선 역삼역 3번 출구에서 도보 8분
+        </div>
+        <div>
+          <strong>주차</strong>
+          예식장 지하 주차장 2시간 무료 이용 가능
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <div class="contact-list">
+        <div class="list-item">
+          <div>
+            <strong>신랑 대연</strong>
+            <p>010-1234-5678</p>
+          </div>
+          <a class="copy-btn" href="tel:01012345678">전화</a>
+        </div>
+        <div class="list-item">
+          <div>
+            <strong>신부 윤지</strong>
+            <p>010-9876-5432</p>
+          </div>
+          <a class="copy-btn" href="tel:01098765432">전화</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="rsvp">
+      <h2 class="section-title">참석 의사 전달</h2>
+      <div class="rsvp-panel">
+        <p>
+          축하의 마음으로 참석해주시는<br />
+          모든 분들을 귀하게 모실 수 있도록<br />
+          참석 의사를 전달 부탁드립니다.
+        </p>
+        <form class="rsvp-form" id="rsvpForm">
+          <input class="field" name="name" placeholder="성함" required />
+          <input class="field" name="phone" placeholder="연락처" />
+          <div class="radio-grid">
+            <label><input type="radio" name="attend" value="참석" checked /> 참석</label>
+            <label><input type="radio" name="attend" value="불참" /> 불참</label>
+          </div>
+          <textarea class="field" name="message" placeholder="전하고 싶은 말"></textarea>
+          <button class="submit-btn" type="submit">참석 의사 전달하기</button>
+        </form>
+      </div>
+      <p class="notice">현재 템플릿은 메일 앱으로 내용을 보내는 방식입니다. 실제 저장형 RSVP는 서버나 외부 폼 연결이 필요합니다.</p>
+    </section>
+
+    <section id="account">
+      <h2 class="section-title">마음 전하실 곳</h2>
+      <p class="invitation-text">
+        참석이 어려우신 분들을 위해<br />
+        계좌번호를 기재하였습니다.<br />
+        너그러운 마음으로 양해 부탁드립니다.
+      </p>
+      <div class="account-list" style="margin-top: 34px;">
+        <div class="list-item">
+          <div>
+            <strong>신랑측 계좌번호</strong>
+            <p>국민은행 123456-01-123456 김대연</p>
+          </div>
+          <button class="copy-btn" data-copy="국민은행 123456-01-123456 김대연">복사</button>
+        </div>
+        <div class="list-item">
+          <div>
+            <strong>신부측 계좌번호</strong>
+            <p>신한은행 110-123-456789 박윤지</p>
+          </div>
+          <button class="copy-btn" data-copy="신한은행 110-123-456789 박윤지">복사</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <strong>Thank you</strong>
+      <div>대연 & 윤지 드림</div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">복사했습니다</div>
+
+  <script>
+    const toast = document.querySelector("#toast");
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.setTimeout(() => toast.classList.remove("show"), 1600);
+    }
+
+    document.querySelectorAll("[data-copy]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy);
+          showToast("계좌번호를 복사했습니다");
+        } catch {
+          showToast("복사 권한을 확인해주세요");
+        }
+      });
+    });
+
+    document.querySelector(".more-photo").addEventListener("click", () => {
+      showToast("실제 사진을 받으면 더보기 갤러리를 연결할 수 있습니다");
+    });
+
+    function updateCountdown() {
+      const weddingDate = new Date("2026-10-24T13:00:00+09:00");
+      const now = new Date();
+      const remaining = Math.max(0, weddingDate.getTime() - now.getTime());
+      const totalSeconds = Math.floor(remaining / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      document.querySelector("#daysLeft").textContent = String(days);
+      document.querySelector("#hoursLeft").textContent = String(hours).padStart(2, "0");
+      document.querySelector("#minutesLeft").textContent = String(minutes).padStart(2, "0");
+      document.querySelector("#secondsLeft").textContent = String(seconds).padStart(2, "0");
+      document.querySelector("#daysSentence").textContent = `${days}일`;
+    }
+
+    updateCountdown();
+    window.setInterval(updateCountdown, 1000);
+
+    document.querySelector("#rsvpForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const body = [
+        `성함: ${form.get("name")}`,
+        `연락처: ${form.get("phone") || "-"}`,
+        `참석 여부: ${form.get("attend")}`,
+        `메시지: ${form.get("message") || "-"}`
+      ].join("\n");
+      const href = `mailto:example@email.com?subject=${encodeURIComponent("대연 & 윤지 모바일 청첩장 RSVP")}&body=${encodeURIComponent(body)}`;
+      window.location.href = href;
+    });
+  </script>
+</body>
+</html>
